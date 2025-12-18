@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Lab – Interactive Record</title>
+
+<style>
+:root{
+  --bg:#0b0f14;
+  --panel:#0f172a;
+  --panel2:#020617;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --accent:#22d3ee;
+  --danger:#fb7185;
+  --success:#4ade80;
+  --border:#1f2937;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+.app{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+  width:300px;
+  background:var(--panel);
+  border-right:1px solid var(--border);
+  padding:16px;
+}
+.sidebar h1{
+  font-size:18px;
+  color:var(--accent);
+  margin-bottom:12px;
+}
+.nav div{
+  padding:10px;
+  margin-bottom:6px;
+  border-radius:6px;
+  cursor:pointer;
+  color:var(--muted);
+}
+.nav div:hover,
+.nav div.active{
+  background:var(--panel2);
+  color:var(--text);
+}
+
+/* Mobile */
+.topbar{
+  display:none;
+  padding:12px;
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+}
+.menu{font-size:20px;cursor:pointer}
+
+/* Content */
+.content{
+  flex:1;
+  padding:24px;
+  max-width:1000px;
+  margin:auto;
+}
+h2{color:var(--accent)}
+h3{margin-top:24px}
+
+.step{
+  background:#020617;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:6px;
+  margin:10px 0;
+  font-family:monospace;
+  color:var(--success);
+}
+.note{color:var(--muted)}
+
+.hidden{display:none}
+
+@media(max-width:768px){
+  .sidebar{
+    display:none;
+    position:fixed;
+    top:48px;
+    left:0;
+    height:calc(100% - 48px);
+    z-index:10;
+  }
+  .sidebar.open{display:block}
+  .topbar{display:flex;justify-content:space-between}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="menu" onclick="toggleMenu()">☰</div>
+  <div style="color:var(--accent)">Cyber Security Lab</div>
+</div>
+
+<div class="app">
+
+<div class="sidebar" id="sidebar">
+  <h1>Programs</h1>
+  <div class="nav">
+    <div onclick="load(1)">Program 1 – XAMPP</div>
+    <div onclick="load(2)">Program 2 – SQLi Auth Bypass</div>
+    <div onclick="load(3)">Program 3 – SQLi UNION</div>
+    <div onclick="load(4)">Program 4 – SQLMap</div>
+    <div onclick="load(5)">Program 5 – XSS</div>
+    <div onclick="load(6)">Program 6 – Nmap</div>
+    <div onclick="load(7)">Program 7 – Recon</div>
+    <div onclick="load(8)">Program 8 – IP Class</div>
+    <div onclick="load(9)">Program 9 – Google Dorks</div>
+    <div onclick="load(10)">Program 10 – HTTP Inspection</div>
+    <div onclick="load(11)">Program 11 – TCPDump</div>
+    <div onclick="load(12)">Program 12 – Metasploit</div>
+    <div onclick="load(13)">Program 13 – OWASP ZAP</div>
+    <div onclick="load(14)">Program 14 – Bandit</div>
+    <div onclick="load(15)">Program 15 – Burp Suite</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- PROGRAM 1 -->
+<section id="p1" class="hidden">
+<h2>Program 1: Exploring Web Application Functionality – XAMPP</h2>
+<h3>Steps</h3>
+<div class="step">Start XAMPP and enable Apache & MySQL</div>
+<p class="note">Starts the web server and database required to host DVWA locally.</p>
+<div class="step">Copy DVWA folder to C:\xampp\htdocs</div>
+<p class="note">Places DVWA inside the web root so Apache can serve it.</p>
+<div class="step">Open http://localhost/dvwa/</div>
+<p class="note">Accesses the DVWA application from the browser.</p>
+<div class="step">Open http://localhost/dvwa/setup.php</div>
+<p class="note">Initializes and configures the DVWA database.</p>
+<div class="step">Login using admin / password</div>
+<p class="note">Uses default credentials to access DVWA.</p>
+<div class="step">Explore menus and security levels</div>
+<p class="note">Understands application structure and vulnerability categories.</p>
+</section>
+
+<!-- PROGRAM 2 -->
+<section id="p2" class="hidden">
+<h2>Program 2: Authentication Bypass using SQL Injection</h2>
+<h3>Steps</h3>
+<div class="step">Login to DVWA and set Security Level to Low</div>
+<p class="note">Disables input validation so SQL injection works.</p>
+<div class="step">Navigate to SQL Injection module</div>
+<p class="note">Loads the vulnerable input field.</p>
+<div class="step">Enter numeric IDs to observe behavior</div>
+<p class="note">Identifies valid user IDs.</p>
+<div class="step">Enter ' OR 1=1 --</div>
+<p class="note">Forces SQL condition to always be true, bypassing login.</p>
+</section>
+
+<!-- PROGRAM 3 -->
+<section id="p3" class="hidden">
+<h2>Program 3: SQL Injection using UNION Operator</h2>
+<h3>Steps</h3>
+<div class="step">Confirm injection with OR 1=1</div>
+<p class="note">Ensures the field is injectable.</p>
+<div class="step">UNION SELECT user, password FROM users</div>
+<p class="note">Extracts usernames and hashed passwords.</p>
+<div class="step">UNION SELECT 1, @@version</div>
+<p class="note">Identifies database version.</p>
+<div class="step">UNION SELECT NULL, @@hostname</div>
+<p class="note">Reveals database server hostname.</p>
+<div class="step">UNION SELECT system_user(), user()</div>
+<p class="note">Shows database user context.</p>
+</section>
+
+<!-- PROGRAM 4 -->
+<section id="p4" class="hidden">
+<h2>Program 4: SQL Injection using SQLMap</h2>
+<h3>Steps</h3>
+<div class="step">git clone https://github.com/sqlmapproject/sqlmap.git</div>
+<p class="note">Downloads SQLMap tool.</p>
+<div class="step">python3 sqlmap.py -u &lt;target_url&gt;</div>
+<p class="note">Tests the URL for SQL injection.</p>
+<div class="step">Use --dump option</div>
+<p class="note">Automatically extracts database data.</p>
+</section>
+
+<!-- PROGRAM 5 -->
+<section id="p5" class="hidden">
+<h2>Program 5: Cross Site Scripting (XSS)</h2>
+<h3>Steps</h3>
+<div class="step">Navigate to XSS module</div>
+<p class="note">Loads vulnerable XSS input.</p>
+<div class="step">&lt;script&gt;alert('XSS')&lt;/script&gt;</div>
+<p class="note">Injects JavaScript into page output.</p>
+<div class="step">Observe popup</div>
+<p class="note">Confirms successful XSS attack.</p>
+</section>
+
+<!-- PROGRAM 6 -->
+<section id="p6" class="hidden">
+<h2>Program 6: Check Open Ports using Nmap</h2>
+<h3>Steps</h3>
+<div class="step">nmap &lt;IP&gt;</div>
+<p class="note">Performs basic port scan.</p>
+<div class="step">nmap -p 80 &lt;IP&gt;</div>
+<p class="note">Checks HTTP service.</p>
+<div class="step">nmap -sn &lt;IP&gt;</div>
+<p class="note">Checks if host is alive.</p>
+<div class="step">nmap -O &lt;IP&gt;</div>
+<p class="note">Attempts OS detection.</p>
+<div class="step">nmap -sV &lt;IP&gt;</div>
+<p class="note">Detects service versions.</p>
+</section>
+
+<!-- PROGRAM 7 -->
+<section id="p7" class="hidden">
+<h2>Program 7: Information Gathering</h2>
+<h3>Steps</h3>
+<div class="step">nslookup example.com</div>
+<p class="note">Resolves domain to IP address.</p>
+<div class="step">nslookup -type=mx example.com</div>
+<p class="note">Finds mail servers.</p>
+<div class="step">nslookup -type=hinfo example.com</div>
+<p class="note">Retrieves host info.</p>
+</section>
+
+<!-- PROGRAM 8 -->
+<section id="p8" class="hidden">
+<h2>Program 8: Find IP Address and Class</h2>
+<h3>Steps</h3>
+<div class="step">Use nslookup to find IP</div>
+<p class="note">Extracts IP of website.</p>
+<div class="step">Compare with IP class ranges</div>
+<p class="note">Determines Class A, B, or C.</p>
+</section>
+
+<!-- PROGRAM 9 -->
+<section id="p9" class="hidden">
+<h2>Program 9: Google Dork Operators</h2>
+<h3>Steps</h3>
+<div class="step">site:example.com</div>
+<p class="note">Searches inside a domain.</p>
+<div class="step">filetype:pdf</div>
+<p class="note">Finds exposed documents.</p>
+<div class="step">inurl:login</div>
+<p class="note">Finds login pages.</p>
+<div class="step">intitle:index of</div>
+<p class="note">Finds directory listings.</p>
+</section>
+
+<!-- PROGRAM 10 -->
+<section id="p10" class="hidden">
+<h2>Program 10: HTTP Request Inspection</h2>
+<h3>Steps</h3>
+<div class="step">Open DevTools → Network</div>
+<p class="note">Views HTTP traffic.</p>
+<div class="step">Reload page</div>
+<p class="note">Captures requests.</p>
+<div class="step">Inspect headers and responses</div>
+<p class="note">Analyzes cookies, tokens, status codes.</p>
+</section>
+
+<!-- PROGRAM 11 -->
+<section id="p11" class="hidden">
+<h2>Program 11: TCPDump</h2>
+<h3>Steps</h3>
+<div class="step">sudo tcpdump</div>
+<p class="note">Starts packet capture.</p>
+<div class="step">sudo tcpdump -i eth0</div>
+<p class="note">Captures traffic on interface.</p>
+</section>
+
+<!-- PROGRAM 12 -->
+<section id="p12" class="hidden">
+<h2>Program 12: Metasploit Framework</h2>
+<h3>Steps</h3>
+<div class="step">msfconsole</div>
+<p class="note">Launches Metasploit.</p>
+<div class="step">search exploit</div>
+<p class="note">Finds vulnerabilities.</p>
+<div class="step">set RHOST</div>
+<p class="note">Sets target system.</p>
+<div class="step">exploit</div>
+<p class="note">Runs attack.</p>
+</section>
+
+<!-- PROGRAM 13 -->
+<section id="p13" class="hidden">
+<h2>Program 13: Web Spidering using OWASP ZAP</h2>
+<h3>Steps</h3>
+<div class="step">Open OWASP ZAP</div>
+<p class="note">Starts tool.</p>
+<div class="step">Enter target URL</div>
+<p class="note">Specifies target site.</p>
+<div class="step">Run Spider</div>
+<p class="note">Discovers pages and links.</p>
+</section>
+
+<!-- PROGRAM 14 -->
+<section id="p14" class="hidden">
+<h2>Program 14: Bandit Password Gathering</h2>
+<h3>Steps</h3>
+<div class="step">ssh bandit0@bandit.labs.overthewire.org -p 2220</div>
+<p class="note">Connects to Bandit.</p>
+<div class="step">cat readme</div>
+<p class="note">Finds password.</p>
+<div class="step">ls -la</div>
+<p class="note">Finds hidden files.</p>
+</section>
+
+<!-- PROGRAM 15 -->
+<section id="p15" class="hidden">
+<h2>Program 15: Burp Suite</h2>
+
+<h3>Steps</h3>
+
+<div class="step">Step 1: Launch Burp Suite</div>
+<p class="note">
+Burp Suite is a web application security testing tool that acts as an intercepting proxy
+between the browser and the web application.
+</p>
+
+<div class="step">Step 2: Check the configuration and ensure Burp Suite Proxy is set to 127.0.0.1 : 8080</div>
+<p class="note">
+This configuration allows all browser traffic to pass through Burp Suite for inspection
+and modification.
+</p>
+
+<div class="step">
+Step 3: Click on “Open Browser” (for older versions, configure FoxyProxy to Burp Suite)
+</div>
+<p class="note">
+The built-in Burp browser is preconfigured to route traffic through the proxy.
+Older versions require FoxyProxy to manually redirect browser traffic.
+</p>
+<p class="note">&lt;Screenshot&gt;</p>
+
+<div class="step">
+Step 4: Enable Intercept and read/analyse the HTTP History of the web application
+</div>
+<p class="note">
+Intercept allows Burp to pause requests before they reach the server.
+HTTP History shows all captured requests and responses exchanged with the application.
+</p>
+<p class="note">&lt;Screenshot&gt;</p>
+
+<h3>Spidering</h3>
+
+<div class="step">Step 5: Navigate to Target Component → Site Map</div>
+<p class="note">
+The Site Map displays all discovered pages, endpoints, and parameters of the target
+application.
+</p>
+
+<div class="step">Step 6: Check for any hidden files</div>
+<p class="note">
+Hidden or unlinked files may expose sensitive endpoints or administrative interfaces.
+</p>
+<p class="note">&lt;Screenshot&gt;</p>
+
+<h3>Intruding</h3>
+
+<div class="step">
+Step 7: Right-click on the webpage to be tested and select “Send to Intruder”
+</div>
+<p class="note">
+Intruder is used to automate attacks such as fuzzing, brute-force, and payload injection.
+</p>
+<p class="note">&lt;Screenshot&gt;</p>
+
+<div class="step">Step 8: Configure and check for payload positions</div>
+<p class="note">
+Payload positions define where Burp will inject test values into the request.
+</p>
+<p class="note">&lt;Screenshot&gt;</p>
+
+<h3>Attack on a Login Page</h3>
+
+<div class="step">
+Step 9: Analyse payloads and check for verbose values such as “debug=true”
+</div>
+<p class="note">
+Verbose parameters may reveal sensitive debugging information or application logic.
+</p>
+
+<div class="step">Step 10: Initialize Start Attack</div>
+<p class="note">
+Begins automated payload injection against the selected request.
+</p>
+<p class="note">&lt;Screenshot&gt;</p>
+
+<div class="step">Step 11: Scan payload responses for HTTP status codes</div>
+<p class="note">
+Status codes indicate how the server responded to each payload:
+<br>• 1xx – Informational
+<br>• 2xx – Success
+<br>• 3xx – Redirection
+<br>• 4xx – Client Errors
+<br>• 5xx – Server Errors
+</p>
+
+<div class="step">Step 12: Check for success status (200 OK)</div>
+<p class="note">
+A 200 OK response may indicate a successful payload execution or valid authentication.
+</p>
+<p class="note">&lt;Screenshot&gt;</p>
+
+<div class="step">
+Step 13: Read and analyse the communication between requests and responses
+</div>
+<p class="note">
+Detailed analysis helps identify vulnerabilities such as authentication bypass,
+parameter manipulation, and information disclosure.
+</p>
+
+<p class="note">Source: AWS_RECORD_FINAL.pdf – Program 15</p>
+</section>
+
+
+<p class="note">All content derived from AWS_RECORD_FINAL.pdf</p>
+
+</div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("open")
+}
+function load(n){
+  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"))
+  document.getElementById("p"+n).classList.remove("hidden")
+  document.getElementById("sidebar").classList.remove("open")
+}
+</script>
+
+</body>
+</html>
+
+
